@@ -2,7 +2,7 @@
 
 Exempelprojekt för user stories, Given–When–Then, missbruksfall och körbara krav. En kund kan logga in, spara varor i sin varukorg, ändra antal och ta bort varor. Utcheckning ingår inte.
 
-## Artiklar
+## Artiklarna
 
 Läs dem i ordning:
 
