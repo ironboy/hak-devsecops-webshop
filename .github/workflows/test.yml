@@ -1,0 +1,44 @@
+name: Test
+
+# Run on every pull request, and when something is pushed to main
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: the workflow may read the code, but not change anything
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false # Do not leave the GitHub token for later steps
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install the exact package versions in package-lock.json
+        run: npm ci
+
+      - name: Install the test browser (without a visible window)
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Run all scenarios
+        run: npm test
+
+      - name: Save the test report
+        if: ${{ !cancelled() }} # Also when the tests fail: that is when we need it
+        uses: actions/upload-artifact@v7
+        with:
+          name: cucumber-report
+          path: reports/cucumber.html
+          retention-days: 7

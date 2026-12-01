@@ -14,7 +14,7 @@ Kör sedan testerna:
 
 | Kommando | Vad händer? |
 | --- | --- |
-| `npm test` | Kör alla scenarier utan att visa webbläsaren |
+| `npm test` | Kör alla scenarier så snabbt som möjligt, utan att visa webbläsaren |
 | `npm run test:headed` | Visar webbläsaren och kör långsammare, ungefär en minut |
 
 Du behöver inte köra `npm start` först, eftersom testerna startar en egen server. I den färdiga koden ska alla 20 scenarier bli gröna. Varje rad under `Examples` räknas som ett scenario. Efter körningen finns en rapport i `reports/cucumber.html`.
@@ -96,6 +96,25 @@ Därför påverkar scenarierna inte varandra.
 
 **Vanligt fel:** använd `function () { ... }` i stegen och inte `() => { ... }`. Pilfunktioner kommer inte åt Cucumbers `this`.
 
+## Kör testerna i GitHub Actions
+
+Vid tillfälle 1 såg vi ett enkelt exempel med GitHub Actions. Nu använder vi det för att köra våra krav automatiskt **vid varje pull request** och när något pushas till `main`. Filen heter `.github/workflows/test.yml` och gör följande:
+
+1. Hämtar koden och installerar Node.js.
+2. Installerar paketen med `npm ci`, som använder exakt de versioner som står i `package-lock.json`.
+3. Installerar testwebbläsaren.
+4. Kör `npm test`, **samma kommando som på din egen dator**.
+5. Sparar testrapporten, även om något test blir rött. Den finns som `cucumber-report` under **Artifacts** på körningens sida.
+
+Två delar av filen handlar särskilt om säkerhet:
+
+- `permissions: contents: read` gör att workflowen får läsa koden men inte ändra den. Det kallas **least privilege**: ge bara de rättigheter som behövs.
+- `persist-credentials: false` gör att `checkout` inte sparar sin inloggning till GitHub, så att senare steg inte kan använda den.
+
+Vi använder actions med versionsnummer, till exempel `@v7`, för att filen ska vara lätt att läsa. En sådan version kan ändras i efterhand. För bättre skydd kan man ange en exakt commit (SHA).
+
+**Ett rött test stoppar inte alltid en merge.** För det behöver `main` ha en regel som kräver att jobbet `test` är grönt. Vi arbetar mer med GitHub Actions och skydd av huvudgrenen vid nästa tillfälle.
+
 ## Prova själv
 
 ### 1. Lägg till ett exempel utan att ändra JavaScript
@@ -122,6 +141,15 @@ till `if (!cart) {`. Kör testerna. Fyra scenarier blir röda, eftersom Bo nu ka
 
 Skriv ett nytt steg som inte finns, till exempel `And kunden är nöjd`, sist i ett scenario och kör testerna. Cucumber hittar ingen kod för steget och föreslår hur den kan börja. Ta bort steget när du är klar.
 
+### 4. Låt GitHub Actions hitta säkerhetsfelet
+
+Gör det här i ett eget repo med webshoppens kod:
+
+1. Skapa en ny branch och gör samma ändring i `server/access.js` som i övning 2.
+2. Pusha branchen och skapa en pull request. **Slå inte ihop den.**
+3. Vänta tills testerna blir röda. Öppna körningen och ladda ner testrapporten. Vilka scenarier misslyckades?
+4. Ändra tillbaka och pusha igen. Nu ska testerna bli gröna.
+
 ## Vad bevisar ett grönt test?
 
 Ett grönt test visar att **just det exemplet** fungerade i testmiljön. Det visar inte att hela systemet är säkert. Dåliga eller saknade krav blir inte bättre av att de körs automatiskt.
@@ -131,7 +159,5 @@ Alla tester behöver inte heller skrivas i Gherkin eller använda en webbläsare
 ## Om ni vill göra det i ert projekt
 
 Börja med **ett** scenario som fungerar och **ett** där servern säger nej. Använder ni C# kan ni i stället använda **Reqnroll**, som också kör Gherkin-scenarier. Playwright finns även för .NET.
-
-Vid nästa tillfälle arbetar vi med GitHub Actions. Där kan tester köras automatiskt vid varje pull request, så att vi kan upptäcka problem innan ändringen slås ihop med huvudgrenen.
 
 **Föregående:** [6. Teknikval med en ADR](06-teknikval-med-adr.md) | **Till början:** [1. Lär känna webshoppen](01-projektet.md)

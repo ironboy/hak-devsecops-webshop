@@ -32,10 +32,12 @@ Databasen sparas i `shop.db`. Stoppa servern och ta bort filen om du vill börja
 
 | Kommando | Vad händer? |
 | --- | --- |
-| `npm test` | Kör alla scenarier utan att visa webbläsaren |
+| `npm test` | Kör alla scenarier så snabbt som möjligt, utan att visa webbläsaren |
 | `npm run test:headed` | Visar webbläsaren och kör långsammare (ungefär en minut) |
 
 Testerna startar en egen server med en tillfällig databas, så du behöver inte köra `npm start` först. En rapport sparas i `reports/cucumber.html`.
+
+GitHub Actions kör också `npm test` vid varje pull request och när något pushas till `main`. Rapporten sparas som `cucumber-report` i körningen.
 
 ## Var finns vad?
 
@@ -48,6 +50,7 @@ Testerna startar en egen server med en tillfällig databas, så du behöver inte
 | `server/access.js` | Kontrollerar inloggning och vem som äger varukorgen |
 | `server/database.js` | Tabeller och exempeldata |
 | `public/` | Webbsidan |
+| `.github/workflows/test.yml` | Kör testerna i GitHub Actions |
 
 ## REST-API
 
