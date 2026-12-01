@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lilla webshoppen</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Lilla webshoppen</h1>
+    <div id="user-info" hidden>
+      <span id="greeting"></span>
+      <button id="logout-button" type="button">Logga ut</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="message" role="alert"></p>
+
+    <form id="login-form" hidden>
+      <h2>Logga in</h2>
+      <label>Användarnamn <input name="username" autocomplete="username" required></label>
+      <label>Lösenord <input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Logga in</button>
+    </form>
+
+    <section aria-labelledby="products-heading">
+      <h2 id="products-heading">Produkter</h2>
+      <p id="login-hint" hidden>Logga in för att lägga varor i varukorgen.</p>
+      <ul id="product-list"></ul>
+    </section>
+
+    <section id="cart" aria-labelledby="cart-heading" hidden>
+      <h2 id="cart-heading">Varukorg</h2>
+      <p id="empty-cart">Varukorgen är tom.</p>
+      <ul id="cart-items"></ul>
+      <p>Summa: <output id="cart-total">0 kr</output></p>
+    </section>
+  </main>
+</body>
+</html>
