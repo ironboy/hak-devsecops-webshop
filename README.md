@@ -1,6 +1,6 @@
 # Lilla webshoppen
 
-Exempelprojekt för user stories, Given–When–Then, missbruksfall och körbara krav. En kund kan logga in, spara varor i sin varukorg, ändra antal och ta bort varor. Utcheckning ingår inte.
+Exempelprojekt för user stories, Given–When–Then, missbruksfall och körbara krav. En kund kan logga in, spara varor i sin varukorg, ändra antal och ta bort varor. Utcheckningen är påbörjad: kunden kan se en sammanställning av varukorgen, men kan inte välja leverans eller beställa än.
 
 ## Installation
 
@@ -13,15 +13,37 @@ npx playwright install chromium
 
 Det andra kommandot laddar ner webbläsaren som testerna använder.
 
+## Miljövariabler
+
+Servern läser sina inställningar från miljövariabler och startar inte om någon saknas. Lokalt skriver du dem i filen `.env`. Börja med att kopiera exempelfilen:
+
+```
+cp .env.example .env
+```
+
+I Kommandotolken på Windows skriver du `copy .env.example .env`.
+
+| Variabel | Värde i exemplet | Vad styr den? |
+| --- | --- | --- |
+| `PORT` | `3000` | Porten som servern lyssnar på |
+| `APP_HOST` | `127.0.0.1` | IP-adressen som servern lyssnar på. `127.0.0.1` nås bara från din egen dator, vilket är viktigt eftersom demolösenorden är publika |
+| `DB_NAME` | `shop.db` | Databasfilen. Låt namnet sluta på `.db`, så att Git ignorerar den |
+
+`npm start` och `npm run dev` läser `.env` automatiskt. En variabel som redan är satt i terminalen går före värdet i filen, så på macOS och Linux kan du tillfälligt byta port med `PORT=4000 npm start`.
+
+`.env` ska aldrig checkas in (den finns i `.gitignore`). I GitHub Actions hämtas värdena i stället från repots inställningar: `PORT` från variabeln `SERVER_PORT`, `APP_HOST` från variabeln `SERVER_IP` och `DB_NAME` från hemligheten `DATABASE_NAME`.
+
 ## Kom igång
+
+När du har skapat `.env`:
 
 ```
 npm start
 ```
 
-Öppna <http://localhost:3000> och logga in som `Anna` (lösenord `anna-demo`) eller `Bo` (lösenord `bo-demo`). Användarna är påhittade.
+Öppna <http://localhost:3000> och logga in som `Anna` (lösenord `anna-demo`) eller `Bo` (lösenord `bo-demo`). Användarna är påhittade. Har du ändrat `PORT` använder du den porten i adressen.
 
-Databasen sparas i `shop.db`. Stoppa servern och ta bort filen om du vill börja om.
+Databasen sparas i filen som `DB_NAME` anger, i exemplet `shop.db`. Stoppa servern och ta bort filen om du vill börja om.
 
 ## Scripts
 
@@ -74,6 +96,7 @@ Läs dem i ordning:
 | `GET /api/me` | Inloggade |
 | `GET /api/products` | Alla |
 | `GET /api/carts/:cartId` | Varukorgens ägare |
+| `GET /api/carts/:cartId/summary` | Varukorgens ägare |
 | `POST /api/carts/:cartId/items` | Varukorgens ägare |
 | `PUT /api/carts/:cartId/items/:productId` | Varukorgens ägare |
 | `DELETE /api/carts/:cartId/items/:productId` | Varukorgens ägare |

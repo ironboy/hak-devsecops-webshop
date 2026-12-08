@@ -77,6 +77,17 @@ export function createApp(db) {
     res.json(getCart(req.params.cartId));
   });
 
+  // A summary to look through before choosing delivery. It only reads the cart.
+  app.get('/api/carts/:cartId/summary', (req, res) => {
+    const { id, items, total } = getCart(req.params.cartId);
+    res.json({
+      id,
+      items: items.map((item) => ({ ...item, lineTotal: item.price * item.quantity })),
+      itemCount: items.reduce((sum, item) => sum + item.quantity, 0),
+      total,
+    });
+  });
+
   app.post('/api/carts/:cartId/items', (req, res) => {
     // Only productId and quantity are used. A price from the client is ignored.
     const { productId, quantity } = req.body ?? {};

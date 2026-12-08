@@ -74,3 +74,25 @@ Then('ska summan vara {int} kr', async function (total) {
   await this.page.reload();
   await expect(this.page.locator('#cart-total')).toHaveText(`${total} kr`);
 });
+
+function findSummaryItem(page, productName) {
+  const summary = page.getByRole('region', { name: 'Din beställning' });
+  return summary.getByRole('listitem').filter({ hasText: productName });
+}
+
+When('kunden går till kassan', async function () {
+  await this.page.getByRole('link', { name: 'Till kassan' }).click();
+  await expect(this.page.getByRole('button', { name: 'Välj leverans' })).toBeVisible();
+});
+
+When('kunden väljer att fortsätta handla', async function () {
+  await this.page.getByRole('link', { name: 'Fortsätt handla' }).click();
+});
+
+Then('ska sammanställningen innehålla {int} st {string}', async function (quantity, productName) {
+  await expect(findSummaryItem(this.page, productName)).toContainText(`${quantity} st ${productName}`);
+});
+
+Then('ska sammanställningens summa vara {int} kr', async function (total) {
+  await expect(this.page.locator('#summary-total')).toHaveText(`${total} kr`);
+});

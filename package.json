@@ -7,8 +7,8 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "start": "node server/start.js",
-    "dev": "node --watch server/start.js",
+    "start": "node --env-file-if-exists=.env server/start.js",
+    "dev": "node --env-file-if-exists=.env --watch server/start.js",
     "test": "cucumber-js --config test/cucumber.js",
     "test:headed": "cucumber-js --config test/cucumber.js -p headed"
   },
