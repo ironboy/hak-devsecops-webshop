@@ -36,6 +36,8 @@ Testerna startar en egen server med en tillfällig databas, så du behöver inte
 
 GitHub Actions kör också `npm test` vid varje pull request och när något pushas till `main`. Rapporten sparas som `cucumber-report` i körningen.
 
+När något pushas eller mergas till `main`, och testerna har gått igenom, körs också säkerhetskontroller: `npm audit` (tredjepartspaket), CodeQL (SAST, fynden visas under fliken Security) och OWASP ZAP (DAST, rapporten sparas som `zap-report`). ZAP:s fynd stoppar inte körningen.
+
 ## Artiklarna
 
 Läs dem i ordning:
@@ -61,6 +63,7 @@ Läs dem i ordning:
 | `server/database.js` | Tabeller och exempeldata |
 | `public/` | Webbsidan |
 | `.github/workflows/test.yml` | Kör testerna i GitHub Actions |
+| `.github/workflows/security.yml` | Säkerhetskontroller, anropas av `test.yml` när `main` ändras |
 
 ## REST-API
 

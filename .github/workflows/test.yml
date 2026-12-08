@@ -4,7 +4,7 @@ name: Test
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, dev]
 
 # Least privilege: the workflow may read the code, but not change anything
 permissions:
@@ -42,3 +42,12 @@ jobs:
           name: cucumber-report
           path: reports/cucumber.html
           retention-days: 7
+
+  # Only for pushes to main (a merged pull request is also a push)
+  security:
+    needs: test # Waits for the tests, and is skipped if they fail
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+      security-events: write # The called workflow cannot get more than this

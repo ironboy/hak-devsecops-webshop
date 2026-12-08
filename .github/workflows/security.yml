@@ -1,0 +1,89 @@
+name: Security
+
+# Never starts on its own: test.yml calls it after the tests have passed on main
+on:
+  workflow_call:
+
+# Least privilege: each job asks for anything more that it needs
+permissions:
+  contents: read
+
+jobs:
+  # Third-party dependencies: do we use packages with known vulnerabilities?
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install the exact package versions, without running their install scripts
+        run: npm ci --ignore-scripts
+
+      - name: Check for known vulnerabilities (fails on high and critical)
+        run: npm audit --audit-level=high
+
+      - name: Check that the packages are the ones the registry signed
+        run: npm audit signatures
+
+  # SAST: analyse our source code without running it
+  sast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write # Needed to show the findings in the Security tab
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Prepare CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+
+      - name: Analyse the code
+        uses: github/codeql-action/analyze@v4
+
+  # DAST: attack surface of the running app, tested from the outside
+  dast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install only the packages the app needs to run
+        run: npm ci --omit=dev
+
+      - name: Start the shop and wait until it answers
+        run: |
+          npm start > server.log 2>&1 &
+          curl --silent --fail --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3000/api/products
+
+      - name: Scan the shop with OWASP ZAP
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: http://localhost:3000
+          artifact_name: zap-report
+          allow_issue_writing: false # Report in the run, do not create GitHub issues
+          fail_action: false # Report the findings without failing the workflow
