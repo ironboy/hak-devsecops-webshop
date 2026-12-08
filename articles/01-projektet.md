@@ -6,7 +6,7 @@ I de här artiklarna följer vi en liten webshop från idé till körbara krav. 
 
 Alla kan se produkterna. Den som loggar in kan också lägga varor i sin varukorg, ändra antal och ta bort varor. Varukorgen sparas, så att kunden kan fortsätta handla senare.
 
-Det finns ingen utcheckning. Webshoppen är liten med flit, men den har något som behöver skyddas: **bara Anna ska komma åt Annas varukorg.** Det kravet följer vi genom alla artiklar.
+Utcheckningen är bara påbörjad: kunden kan se en sammanställning av varukorgen, men inte beställa. Webshoppen är liten med flit, men den har något som behöver skyddas: **bara Anna ska komma åt Annas varukorg.** Det kravet följer vi genom alla artiklar.
 
 ## Starta projektet
 

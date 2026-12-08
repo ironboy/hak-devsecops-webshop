@@ -34,6 +34,11 @@ When('kunden/besökaren försöker läsa varukorgen som tillhör {string}', asyn
   this.response = await this.page.request.get(`/api/carts/${cartId}`);
 });
 
+When('kunden försöker läsa sammanställningen av varukorgen som tillhör {string}', async function (owner) {
+  const { cartId } = this.owners[owner];
+  this.response = await this.page.request.get(`/api/carts/${cartId}/summary`);
+});
+
 When('kunden försöker lägga till {int} st {string} i varukorgen som tillhör {string}', async function (quantity, productName, owner) {
   const { cartId } = this.owners[owner];
   const product = await findProduct(this.page.request, productName);

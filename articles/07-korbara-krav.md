@@ -17,7 +17,7 @@ Kör sedan testerna:
 | `npm test` | Kör alla scenarier så snabbt som möjligt, utan att visa webbläsaren |
 | `npm run test:headed` | Visar webbläsaren och kör långsammare, ungefär en minut |
 
-Du behöver inte köra `npm start` först, eftersom testerna startar en egen server. I den färdiga koden ska alla 20 scenarier bli gröna. Varje rad under `Examples` räknas som ett scenario. Efter körningen finns en rapport i `reports/cucumber.html`.
+Du behöver inte köra `npm start` först, eftersom testerna startar en egen server. I den färdiga koden ska alla 23 scenarier bli gröna. Varje rad under `Examples` räknas som ett scenario. Efter körningen finns en rapport i `reports/cucumber.html`.
 
 Cucumbers inställningar finns i `test/cucumber.js`. Där står bland annat var kraven och koden för stegen ligger. Kommandona ovan pekar ut filen med `--config`, så använd dem i stället för att köra `cucumber-js` direkt.
 
@@ -127,7 +127,7 @@ Lägg till den här raden sist under `Examples` i `cart.feature`:
       | T-shirt  | 3     | 597   |
 ```
 
-Kör `npm test`. Nu ska det vara 21 gröna scenarier.
+Kör `npm test`. Nu ska det vara 24 gröna scenarier.
 
 ### 2. Se ett säkerhetstest bli rött
 
@@ -137,7 +137,7 @@ Kör `npm test`. Nu ska det vara 21 gröna scenarier.
     if (!cart || cart.userId !== req.session.userId) {
 ```
 
-till `if (!cart) {`. Kör testerna. Fyra scenarier blir röda, eftersom Bo nu kan läsa Annas varukorg och dessutom **lägga till, ändra och ta bort** varor i den. En enda borttagen kontroll påverkar alltså fyra funktioner. **Ändra tillbaka** och kontrollera att alla scenarier blir gröna igen.
+till `if (!cart) {`. Kör testerna. Fem scenarier blir röda, eftersom Bo nu kan läsa Annas varukorg och sammanställningen av den, och dessutom **lägga till, ändra och ta bort** varor i den. En enda borttagen kontroll påverkar alltså fem funktioner. **Ändra tillbaka** och kontrollera att alla scenarier blir gröna igen.
 
 ### 3. Låt Cucumber hjälpa till
 

@@ -1,18 +1,8 @@
+import { callApi } from './api.js';
+
 const find = (selector) => document.querySelector(selector);
 
 let currentUser = null;
-
-// Calls the REST API and returns the answer as an object.
-async function callApi(path, method = 'GET', body) {
-  const response = await fetch(`/api${path}`, {
-    method,
-    headers: body ? { 'Content-Type': 'application/json' } : {},
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = response.status === 204 ? null : await response.json();
-  if (!response.ok) throw new Error(data.error);
-  return data;
-}
 
 // Runs an action and shows the error message if it fails.
 async function run(action) {
@@ -82,6 +72,7 @@ function createAddForm(product) {
 
 function showCart(cart) {
   find('#empty-cart').hidden = cart.items.length > 0;
+  find('#checkout-link').hidden = cart.items.length === 0;
   find('#cart-total').textContent = `${cart.total} kr`;
   find('#cart-items').replaceChildren(...cart.items.map(createCartRow));
 }

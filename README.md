@@ -1,6 +1,6 @@
 # Lilla webshoppen
 
-Exempelprojekt för user stories, Given–When–Then, missbruksfall och körbara krav. En kund kan logga in, spara varor i sin varukorg, ändra antal och ta bort varor. Utcheckning ingår inte.
+Exempelprojekt för user stories, Given–When–Then, missbruksfall och körbara krav. En kund kan logga in, spara varor i sin varukorg, ändra antal och ta bort varor. Utcheckningen är påbörjad: kunden kan se en sammanställning av varukorgen, men kan inte välja leverans eller beställa än.
 
 ## Installation
 
@@ -71,6 +71,7 @@ Läs dem i ordning:
 | `GET /api/me` | Inloggade |
 | `GET /api/products` | Alla |
 | `GET /api/carts/:cartId` | Varukorgens ägare |
+| `GET /api/carts/:cartId/summary` | Varukorgens ägare |
 | `POST /api/carts/:cartId/items` | Varukorgens ägare |
 | `PUT /api/carts/:cartId/items/:productId` | Varukorgens ägare |
 | `DELETE /api/carts/:cartId/items/:productId` | Varukorgens ägare |
