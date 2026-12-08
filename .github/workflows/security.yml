@@ -2,6 +2,7 @@ name: Security
 
 # Run only when something is pushed to main. A merged pull request is also a push.
 on:
+  pull_request:
   push:
     branches: [main]
 
