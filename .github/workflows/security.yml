@@ -60,6 +60,12 @@ jobs:
   dast:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Repository variables, with defaults for when they are not set.
+    # APP_HOST must be 127.0.0.1 or 0.0.0.0, or the scan cannot reach the shop.
+    env:
+      PORT: ${{ vars.PORT || '3000' }}
+      APP_HOST: ${{ vars.APP_HOST || '127.0.0.1' }}
+      DB_NAME: ${{ vars.DB_NAME || 'shop.db' }}
 
     steps:
       - name: Get the code
@@ -78,12 +84,12 @@ jobs:
       - name: Start the shop and wait until it answers
         run: |
           npm start > server.log 2>&1 &
-          curl --silent --fail --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3000/api/products
+          curl --silent --fail --retry 30 --retry-delay 1 --retry-connrefused "http://localhost:$PORT/api/products"
 
       - name: Scan the shop with OWASP ZAP
         uses: zaproxy/action-baseline@v0.15.0
         with:
-          target: http://localhost:3000
+          target: http://localhost:${{ env.PORT }}
           artifact_name: zap-report
           allow_issue_writing: false # Report in the run, do not create GitHub issues
           fail_action: false # Report the findings without failing the workflow

@@ -14,8 +14,11 @@ Du behöver ha [Node.js](https://nodejs.org/en/download) version 22.13 eller sen
 
 ```
 npm install
+cp .env.example .env
 npm start
 ```
+
+Filen `.env` innehåller serverns inställningar. Läs mer under Miljövariabler i [README](../README.md#miljövariabler).
 
 Öppna <http://localhost:3000> och logga in:
 

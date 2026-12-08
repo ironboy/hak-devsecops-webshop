@@ -13,15 +13,37 @@ npx playwright install chromium
 
 Det andra kommandot laddar ner webbläsaren som testerna använder.
 
+## Miljövariabler
+
+Servern läser sina inställningar från miljövariabler och startar inte om någon saknas. Lokalt skriver du dem i filen `.env`. Börja med att kopiera exempelfilen:
+
+```
+cp .env.example .env
+```
+
+I Kommandotolken på Windows skriver du `copy .env.example .env`.
+
+| Variabel | Värde i exemplet | Vad styr den? |
+| --- | --- | --- |
+| `PORT` | `3000` | Porten som servern lyssnar på |
+| `APP_HOST` | `127.0.0.1` | IP-adressen som servern lyssnar på. `127.0.0.1` nås bara från din egen dator, vilket är viktigt eftersom demolösenorden är publika |
+| `DB_NAME` | `shop.db` | Databasfilen. Låt namnet sluta på `.db`, så att Git ignorerar den |
+
+`npm start` och `npm run dev` läser `.env` automatiskt. En variabel som redan är satt i terminalen går före värdet i filen, så på macOS och Linux kan du tillfälligt byta port med `PORT=4000 npm start`.
+
+`.env` ska aldrig checkas in (den finns i `.gitignore`). I GitHub Actions hämtas värdena i stället från repository variables med samma namn.
+
 ## Kom igång
+
+När du har skapat `.env`:
 
 ```
 npm start
 ```
 
-Öppna <http://localhost:3000> och logga in som `Anna` (lösenord `anna-demo`) eller `Bo` (lösenord `bo-demo`). Användarna är påhittade.
+Öppna <http://localhost:3000> och logga in som `Anna` (lösenord `anna-demo`) eller `Bo` (lösenord `bo-demo`). Användarna är påhittade. Har du ändrat `PORT` använder du den porten i adressen.
 
-Databasen sparas i `shop.db`. Stoppa servern och ta bort filen om du vill börja om.
+Databasen sparas i filen som `DB_NAME` anger, i exemplet `shop.db`. Stoppa servern och ta bort filen om du vill börja om.
 
 ## Scripts
 
