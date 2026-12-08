@@ -47,9 +47,9 @@ När någon loggar in skapar servern en **session**. Webbläsaren får en cookie
 | `server/app.js` | REST-API:et |
 | `server/access.js` | Regler för inloggning och åtkomst |
 | `server/database.js` | Tabeller och exempeldata |
-| `features/*.feature` | Kraven, skrivna så att de kan köras som tester |
-| `features/steps/` | Koden som kör stegen i kraven |
-| `features/support/` | Förberedelser för testerna |
+| `test/features/*.feature` | Kraven, skrivna så att de kan köras som tester |
+| `test/features/steps/` | Koden som kör stegen i kraven |
+| `test/features/support/` | Förberedelser för testerna |
 
 Koden är skriven på engelska. Kraven och webbsidan är på svenska.
 

@@ -3,8 +3,8 @@
 import { mkdirSync } from 'node:fs';
 import { After, AfterAll, Before, BeforeAll, setDefaultTimeout } from '@cucumber/cucumber';
 import { chromium, request } from '@playwright/test';
-import { createApp } from '../../server/app.js';
-import { openDatabase } from '../../server/database.js';
+import { createApp } from '../../../server/app.js';
+import { openDatabase } from '../../../server/database.js';
 
 setDefaultTimeout(30_000);
 

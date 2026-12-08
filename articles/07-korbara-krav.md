@@ -19,6 +19,8 @@ Kör sedan testerna:
 
 Du behöver inte köra `npm start` först, eftersom testerna startar en egen server. I den färdiga koden ska alla 20 scenarier bli gröna. Varje rad under `Examples` räknas som ett scenario. Efter körningen finns en rapport i `reports/cucumber.html`.
 
+Cucumbers inställningar finns i `test/cucumber.js`. Där står bland annat var kraven och koden för stegen ligger. Kommandona ovan pekar ut filen med `--config`, så använd dem i stället för att köra `cucumber-js` direkt.
+
 ## Vem gör vad?
 
 ```text
@@ -41,7 +43,7 @@ I `cart.feature` står det:
     When kunden lägger till 1 st "Mugg"
 ```
 
-Koden för steget finns i `features/steps/cart-steps.js` och kallas en **step definition**. Den börjar så här:
+Koden för steget finns i `test/features/steps/cart-steps.js` och kallas en **step definition**. Den börjar så här:
 
 ```js
 When('kunden lägger till {int} st {string}', async function (quantity, productName) {
@@ -87,7 +89,7 @@ Then('ska servern svara med status {int}', function (status) {
 
 ## Vad är this?
 
-I varje scenario har stegen ett gemensamt objekt som kallas **World**. I koden heter det `this`. Filen `features/support/world.js` förbereder det och ser till att varje scenario får:
+I varje scenario har stegen ett gemensamt objekt som kallas **World**. I koden heter det `this`. Filen `test/features/support/world.js` förbereder det och ser till att varje scenario får:
 
 - en egen server och en ny databas med exempeldata
 - ett eget webbläsarfönster, så att ingen är inloggad från början.

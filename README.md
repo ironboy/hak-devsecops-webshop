@@ -2,6 +2,40 @@
 
 Exempelprojekt för user stories, Given–When–Then, missbruksfall och körbara krav. En kund kan logga in, spara varor i sin varukorg, ändra antal och ta bort varor. Utcheckning ingår inte.
 
+## Installation
+
+Du behöver Node.js 22.13 eller senare. Vi rekommenderar Node 24.15 eller en senare 24-version, eftersom den inbyggda SQLite-modulen (`node:sqlite`) där är en release candidate. I Node 22 fungerar den, men är fortfarande under aktiv utveckling.
+
+```
+npm install
+npx playwright install chromium
+```
+
+Det andra kommandot laddar ner webbläsaren som testerna använder.
+
+## Kom igång
+
+```
+npm start
+```
+
+Öppna <http://localhost:3000> och logga in som `Anna` (lösenord `anna-demo`) eller `Bo` (lösenord `bo-demo`). Användarna är påhittade.
+
+Databasen sparas i `shop.db`. Stoppa servern och ta bort filen om du vill börja om.
+
+## Scripts
+
+| Kommando | Vad händer? |
+| --- | --- |
+| `npm start` | Startar webshoppen |
+| `npm run dev` | Startar webshoppen och startar om servern när serverkoden ändras |
+| `npm test` | Kör alla scenarier så snabbt som möjligt, utan att visa webbläsaren |
+| `npm run test:headed` | Visar webbläsaren och kör scenarierna långsammare (ungefär en minut) |
+
+Testerna startar en egen server med en tillfällig databas, så du behöver inte köra `npm start` först. En rapport sparas i `reports/cucumber.html`.
+
+GitHub Actions kör också `npm test` vid varje pull request och när något pushas till `main`. Rapporten sparas som `cucumber-report` i körningen.
+
 ## Artiklarna
 
 Läs dem i ordning:
@@ -14,38 +48,14 @@ Läs dem i ordning:
 6. [Teknikval med en ADR](articles/06-teknikval-med-adr.md)
 7. [Fördjupning: körbara krav med Cucumber och Playwright](articles/07-korbara-krav.md)
 
-## Kom igång
-
-Du behöver Node.js 22.13 eller senare. Vi rekommenderar Node 24.15 eller en senare 24-version, eftersom den inbyggda SQLite-modulen (`node:sqlite`) där är en release candidate. I Node 22 fungerar den, men är fortfarande under aktiv utveckling.
-
-```
-npm install
-npx playwright install chromium
-npm start
-```
-
-Öppna <http://localhost:3000> och logga in som `Anna` (lösenord `anna-demo`) eller `Bo` (lösenord `bo-demo`). Användarna är påhittade.
-
-Databasen sparas i `shop.db`. Stoppa servern och ta bort filen om du vill börja om.
-
-## Kör kraven som tester
-
-| Kommando | Vad händer? |
-| --- | --- |
-| `npm test` | Kör alla scenarier så snabbt som möjligt, utan att visa webbläsaren |
-| `npm run test:headed` | Visar webbläsaren och kör långsammare (ungefär en minut) |
-
-Testerna startar en egen server med en tillfällig databas, så du behöver inte köra `npm start` först. En rapport sparas i `reports/cucumber.html`.
-
-GitHub Actions kör också `npm test` vid varje pull request och när något pushas till `main`. Rapporten sparas som `cucumber-report` i körningen.
-
 ## Var finns vad?
 
 | Fil | Innehåll |
 | --- | --- |
-| `features/*.feature` | User stories och scenarier |
-| `features/steps/` | Koden som kör varje steg |
-| `features/support/` | Startar server och webbläsare, behöver inte läsas |
+| `test/features/*.feature` | User stories och scenarier |
+| `test/features/steps/` | Koden som kör varje steg |
+| `test/features/support/` | Startar server och webbläsare, behöver inte läsas |
+| `test/cucumber.js` | Inställningar för Cucumber: var testerna finns och var rapporten sparas |
 | `server/app.js` | REST-API:et |
 | `server/access.js` | Kontrollerar inloggning och vem som äger varukorgen |
 | `server/database.js` | Tabeller och exempeldata |
@@ -67,7 +77,7 @@ GitHub Actions kör också `npm test` vid varje pull request och när något pus
 
 ## Prova själv
 
-1. **Utan att ändra någon JavaScript:** lägg till en rad i `Examples` i `features/cart.feature` och kör testerna.
+1. **Utan att ändra någon JavaScript:** lägg till en rad i `Examples` i `test/features/cart.feature` och kör testerna.
 2. **Se ett säkerhetstest bli rött:** ändra `if (!cart || cart.userId !== req.session.userId)` till `if (!cart)` i `server/access.js` och kör testerna. Vad kan Bo göra nu? Ändra tillbaka.
 3. **Låt Cucumber hjälpa dig:** skriv ett steg som inte finns i ett scenario och kör testerna. Cucumber föreslår kod för steget.
 

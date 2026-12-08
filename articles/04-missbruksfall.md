@@ -87,7 +87,7 @@ Man kan läsa varukorgen, lägga till varor, ändra antal och ta bort varor. Om 
 
 Raden gäller alla adresser under den i filen som börjar med `/api/carts/` och ett id. När vi senare byggde funktionerna för att ändra och ta bort varor var de **skyddade från början**. Vi skrev ändå scenarier för dem, för att visa att skyddet fungerar och för att upptäcka om någon råkar ta bort det.
 
-Alla missbruksfall finns i `features/cart-security.feature`.
+Alla missbruksfall finns i `test/features/cart-security.feature`.
 
 ## Gör samma sak i ert projekt
 

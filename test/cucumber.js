@@ -1,6 +1,6 @@
 const common = {
-  import: ['features/support/**/*.js', 'features/steps/**/*.js'],
-  paths: ['features/**/*.feature'],
+  import: ['test/features/support/**/*.js', 'test/features/steps/**/*.js'],
+  paths: ['test/features/**/*.feature'],
   format: ['progress', 'html:reports/cucumber.html'],
 };
 

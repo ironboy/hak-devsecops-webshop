@@ -66,9 +66,9 @@ Då kan vi bygga, testa och visa en sak i taget. Det är **feature-by-feature**,
 
 Ja. Våra tre user stories står överst i varsin fil, efter ordet `Feature`:
 
-- `features/cart.feature`
-- `features/change-cart.feature`
-- `features/cart-security.feature`
+- `test/features/cart.feature`
+- `test/features/change-cart.feature`
+- `test/features/cart-security.feature`
 
 Men hur vet vi att de är uppfyllda? Då behöver vi tydliga exempel.
 
