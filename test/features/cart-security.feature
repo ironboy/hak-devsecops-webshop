@@ -10,6 +10,13 @@ Feature: Skyddad varukorg
     Then ska servern svara med status 403
     And svaret ska inte innehålla "Mugg"
 
+  Scenario: En kund får inte se sammanställningen av någon annans varukorg
+    Given att "Anna" har en varukorg med 1 st "Mugg"
+    And att "Bo" är inloggad
+    When kunden försöker läsa sammanställningen av varukorgen som tillhör "Anna"
+    Then ska servern svara med status 403
+    And svaret ska inte innehålla "Mugg"
+
   Scenario: En kund får inte lägga till varor i någon annans varukorg
     Given att "Anna" har en varukorg med 1 st "Mugg"
     And att "Bo" är inloggad

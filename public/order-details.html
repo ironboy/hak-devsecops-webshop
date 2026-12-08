@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Din beställning – Lilla webshoppen</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="order-details.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Lilla webshoppen</h1>
+  </header>
+
+  <main>
+    <p id="message" role="alert"></p>
+
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Din beställning</h2>
+      <p id="empty-cart" hidden>Varukorgen är tom.</p>
+      <ul id="summary-items"></ul>
+      <p>Antal varor: <output id="summary-count">0</output></p>
+      <p>Summa: <output id="summary-total">0 kr</output></p>
+      <div class="actions">
+        <a class="button secondary" href="/">Fortsätt handla</a>
+        <button id="delivery-button" type="button" hidden>Välj leverans</button>
+      </div>
+      <p id="delivery-info" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

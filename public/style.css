@@ -58,3 +58,7 @@ input[type="number"] { width: 5rem; }
 button { border: 0; border-radius: 0.3rem; background: #2b6cb0; color: white; cursor: pointer; }
 .remove { background: #a61b1b; }
 output { font-weight: bold; }
+
+.button { display: inline-block; padding: 0.4rem 0.6rem; border-radius: 0.3rem; background: #2b6cb0; color: white; text-decoration: none; }
+.secondary { background: #52606d; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
