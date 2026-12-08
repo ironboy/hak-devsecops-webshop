@@ -48,6 +48,8 @@ jobs:
     needs: test # Waits for the tests, and is skipped if they fail
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/security.yml
+    secrets:
+      DATABASE_NAME: ${{ secrets.DATABASE_NAME }} # Only the secret it needs
     permissions:
       contents: read
       security-events: write # The called workflow cannot get more than this

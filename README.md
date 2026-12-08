@@ -31,7 +31,7 @@ I Kommandotolken på Windows skriver du `copy .env.example .env`.
 
 `npm start` och `npm run dev` läser `.env` automatiskt. En variabel som redan är satt i terminalen går före värdet i filen, så på macOS och Linux kan du tillfälligt byta port med `PORT=4000 npm start`.
 
-`.env` ska aldrig checkas in (den finns i `.gitignore`). I GitHub Actions hämtas värdena i stället från repository variables med samma namn.
+`.env` ska aldrig checkas in (den finns i `.gitignore`). I GitHub Actions hämtas värdena i stället från repots inställningar: `PORT` från variabeln `SERVER_PORT`, `APP_HOST` från variabeln `SERVER_IP` och `DB_NAME` från hemligheten `DATABASE_NAME`.
 
 ## Kom igång
 

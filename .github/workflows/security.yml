@@ -3,6 +3,9 @@ name: Security
 # Never starts on its own: test.yml calls it after the tests have passed on main
 on:
   workflow_call:
+    secrets:
+      DATABASE_NAME:
+        required: false
 
 # Least privilege: each job asks for anything more that it needs
 permissions:
@@ -61,11 +64,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Repository variables, with defaults for when they are not set.
-    # APP_HOST must be 127.0.0.1 or 0.0.0.0, or the scan cannot reach the shop.
+    # SERVER_IP must be 127.0.0.1 or 0.0.0.0, or the scan cannot reach the shop.
     env:
-      PORT: ${{ vars.PORT || '3000' }}
-      APP_HOST: ${{ vars.APP_HOST || '127.0.0.1' }}
-      DB_NAME: ${{ vars.DB_NAME || 'shop.db' }}
+      PORT: ${{ vars.SERVER_PORT }}
+      APP_HOST: ${{ vars.SERVER_IP }}
 
     steps:
       - name: Get the code
@@ -82,6 +84,9 @@ jobs:
         run: npm ci --omit=dev
 
       - name: Start the shop and wait until it answers
+        env:
+          # A secret, so only the step that needs it gets it
+          DB_NAME: ${{ secrets.DATABASE_NAME || 'shop.db' }}
         run: |
           npm start > server.log 2>&1 &
           curl --silent --fail --retry 30 --retry-delay 1 --retry-connrefused "http://localhost:$PORT/api/products"
