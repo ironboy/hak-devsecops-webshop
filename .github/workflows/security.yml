@@ -1,10 +1,8 @@
 name: Security
 
-# Run only when something is pushed to main. A merged pull request is also a push.
+# Never starts on its own: test.yml calls it after the tests have passed on main
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_call:
 
 # Least privilege: each job asks for anything more that it needs
 permissions:
