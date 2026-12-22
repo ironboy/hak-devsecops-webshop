@@ -111,3 +111,13 @@ Läs dem i ordning:
 
 Man måste logga in för att använda varukorgen. Varför står i [artikel 2](articles/02-user-story.md).
 Det här är ett exempel, inte en färdig webshop. Sessionerna ligger i serverns minne, så alla loggas ut när servern startas om. Det finns ingen HTTPS och ingen spärr mot många inloggningsförsök.
+
+## Supportärenden – undervisningsexempel
+
+Support-API:et används lokalt med fiktiva demodata. Det finns ingen frontend för support ännu. **Denna version innehåller en avsiktlig behörighetsbrist och får inte driftsättas eller användas med verkliga kunduppgifter.** Befintliga lokala demodatabaser får supporttabellen och fyra exempelärenden automatiskt vid start.
+
+| Metod och adress | Avsedd behörighet |
+| --- | --- |
+| `GET /api/support-tickets` | Inloggad, endast egna ärenden |
+| `GET /api/support-tickets/:id` | Inloggad, endast ägaren (kontrollen saknas i undervisningsversionen) |
+| `POST /api/support-tickets` | Inloggad, skapar eget ärende med `subject` och `message` |

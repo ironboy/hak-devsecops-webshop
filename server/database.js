@@ -13,6 +13,14 @@ export function openDatabase(filePath) {
       passwordHash TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS supportTickets (
+      id INTEGER PRIMARY KEY,
+      userId INTEGER NOT NULL REFERENCES users(id),
+      subject TEXT NOT NULL,
+      message TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'closed'))
+    );
+
     CREATE TABLE IF NOT EXISTS products (
       id INTEGER PRIMARY KEY,
       name TEXT NOT NULL UNIQUE,
@@ -36,6 +44,7 @@ export function openDatabase(filePath) {
 
   const { count } = db.prepare('SELECT COUNT(*) AS count FROM users').get();
   if (count === 0) addDemoData(db);
+  addDemoTickets(db);
 
   return db;
 }
@@ -53,5 +62,28 @@ function addDemoData(db) {
 
   for (const [name, price] of [['Mugg', 79], ['T-shirt', 199], ['Ryggsäck', 449]]) {
     addProduct.run(name, price);
+  }
+}
+
+// Also seeds existing local demo databases.
+function addDemoTickets(db) {
+  if (db.prepare('SELECT COUNT(*) AS count FROM supportTickets').get().count !== 0) return;
+  const findUser = db.prepare('SELECT id FROM users WHERE username = ?');
+  const insert = db.prepare('INSERT INTO supportTickets (userId, subject, message, status) VALUES (?, ?, ?, ?)');
+  db.exec('BEGIN');
+  try {
+    for (const [username, subject, message, status] of [
+      ['Anna', 'Felaktig faktura', 'Min faktura visar fel belopp.', 'open'],
+      ['Anna', 'Problem med betalning', 'Betalningen gick inte igenom.', 'closed'],
+      ['Bo', 'Saknar leverans', 'Mitt paket har inte kommit till Exempelgatan 12 (fiktiv adress).', 'open'],
+      ['Bo', 'Vill returnera en vara', 'Jag vill returnera min ryggsäck.', 'open'],
+    ]) {
+      const user = findUser.get(username);
+      if (user) insert.run(user.id, subject, message, status);
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
   }
 }
