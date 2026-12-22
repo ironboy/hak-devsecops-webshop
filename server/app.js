@@ -139,6 +139,50 @@ export function createApp(db) {
     res.json(getCart(cartId));
   });
 
+  // --- Support tickets (local teaching example with fictional data) ---
+
+  app.get('/api/support-tickets', requireLogin, (req, res) => {
+    const tickets = db.prepare(`
+      SELECT id, userId, subject, message, status
+      FROM supportTickets
+      WHERE userId = ?
+      ORDER BY id
+    `).all(req.session.userId);
+    res.json(tickets);
+  });
+
+  // Deliberately missing the ownership check for the access-control lesson.
+  // Never deploy this version or use it with real customer data.
+  app.get('/api/support-tickets/:id', requireLogin, (req, res) => {
+    const ticket = db.prepare(`
+      SELECT id, userId, subject, message, status
+      FROM supportTickets WHERE id = ?
+    `).get(req.params.id); //       # AND userId = ? , req.session.userId
+    if (!ticket) {
+      return res.status(404).json({ error: 'Ärendet finns inte.' });
+    }
+    res.json(ticket);
+  });
+
+  app.post('/api/support-tickets', requireLogin, (req, res) => {
+    const { subject, message } = req.body ?? {};
+    if (typeof subject !== 'string' || typeof message !== 'string' ||
+      !subject.trim() || !message.trim()) {
+      return res.status(400).json({ error: 'Ange ämne och meddelande.' });
+    }
+
+    const result = db.prepare(`
+      INSERT INTO supportTickets (userId, subject, message)
+      VALUES (?, ?, ?)
+    `).run(req.session.userId, subject.trim(), message.trim());
+
+    const ticket = db.prepare(`
+      SELECT id, userId, subject, message, status
+      FROM supportTickets WHERE id = ?
+    `).get(result.lastInsertRowid);
+    res.status(201).json(ticket);
+  });
+
   // --- Errors ---
 
   app.use('/api', (req, res) => {

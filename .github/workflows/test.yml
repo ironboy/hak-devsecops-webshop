@@ -3,8 +3,9 @@ name: Test
 # Run on every pull request, and when something is pushed to main
 on:
   pull_request:
+    branches: [dev, main]
   push:
-    branches: [main, dev]
+    branches: []
 
 # Least privilege: the workflow may read the code, but not change anything
 permissions:
@@ -34,6 +35,20 @@ jobs:
 
       - name: Run all scenarios
         run: npm test
+
+      - name: Run the API tests (Postman collection with newman)
+        env:
+          PORT: 3000
+          APP_HOST: 127.0.0.1
+          DB_NAME: ":memory:" # A throwaway database with the demo data
+        run: |
+          npm start &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID' EXIT
+          # Wait until the server answers, for at most 30 seconds
+          curl --silent --fail --retry 30 --retry-delay 1 --retry-connrefused \
+            http://127.0.0.1:3000/api/products > /dev/null
+          npm run test:api
 
       - name: Save the test report
         if: ${{ !cancelled() }} # Also when the tests fail: that is when we need it
